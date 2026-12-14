@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>長安邨安海樓（1 座）720 室｜四房設計三方案互動總覽（方案 A / B / C）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --fg: #0F172A;
+      --muted: #475569;
+      --accent: #0284C7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 16px 56px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; color: #0F172A; }
+    .hero p { margin: 0; font-size: 14px; color: var(--muted); }
+    .stat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #F1EFEA;
+      border: 1px solid var(--border);
+      color: #1E293B;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .plan-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); }
+    .plan-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .plan-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .badge-a { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .badge-b { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
+    .badge-c { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+    .plan-title { margin: 0; font-size: 18px; font-weight: 800; color: #0F172A; }
+    .plan-sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .list-block { font-size: 13px; margin: 0; padding-left: 18px; color: #1E293B; }
+    .list-block li { margin-bottom: 5px; }
+    .tradeoff-box {
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: #475569;
+    }
+    .cta-btn {
+      margin-top: auto;
+      display: block;
+      text-align: center;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #FFFFFF;
+      background: #0F172A;
+      transition: background 0.15s ease;
+    }
+    .cta-btn:hover { background: #1E293B; }
+    .cta-b { background: #0284C7; }
+    .cta-b:hover { background: #0369A1; }
+    .cta-c { background: #B45309; }
+    .cta-c:hover { background: #92400E; }
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    .table-card h2 { margin: 0 0 12px; font-size: 17px; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #F8FAFC; font-weight: 700; color: #0F172A; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>長安邨安海樓（1 座）720 室（原 20 室）— 室內設計三方案總覽</h1>
+          <p>青衣 Y3 型翼尾海景單位｜5 位成年人固定 4 房需求｜點擊下方任何方案卡片即可進入 1:1 平面圖、3D 立體剖視及毫米開料表</p>
+        </div>
+        <div class="stat-chips">
+          <span class="chip">實用 489 呎 (45.43 m²)</span>
+          <span class="chip">CAD 實淨 41.00 m² (441.3 呎)</span>
+          <span class="chip">淨樓底 2,520 mm</span>
+          <span class="chip">0 碰撞幾何驗證</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="cards-grid">
+      <!-- Plan A -->
+      <article class="plan-card">
+        <a href="./plan-a/"><img src="./assets/plan_a_thumb.jpg" alt="方案 A 四明房暗廳版預覽圖" class="plan-thumb" /></a>
+        <div class="plan-body">
+          <div class="badge-row">
+            <span class="badge badge-a">方案 A（原 v6）</span>
+            <span style="font-size:12px;color:#64748B;">42 項定造＋BOAXEL</span>
+          </div>
+          <h2 class="plan-title">四明房暗廳版（保留按摩椅與南玄關）</h2>
+          <p class="plan-sub">最保守穩陣、裝修性價比最高：4 間睡房全部擁有自然外窗，無須新風風管。</p>
+          <ul class="list-block">
+            <li><strong>4 房全自然通風：</strong>房①②望 W1 海景、房③望 W2 花槽、房④望 W3 窗台。</li>
+            <li><strong>南玄關專區：</strong>19.5 呎獨立玄關連 1,040mm 雙人換鞋凳、5 背囊位及 L 型開放行李架。</li>
+            <li><strong>客廳保留按摩椅：</strong>3,000mm 闊中廳配高坐面梳化＋450→780mm 摺疊餐枱。</li>
+          </ul>
+          <div class="tradeoff-box">
+            <strong>主要取捨：</strong>客飯廳無直望海景窗；R2/R3/R4 全採鋼梯高架床（上層淨高 830mm），R2/R3 欠 2.48m 長衣高櫃及只有 1–1.15m 細書枱。
+          </div>
+          <a href="./plan-a/" class="cta-btn">進入方案 A 互動設計系統 →</a>
+        </div>
+      </article>
+
+      <!-- Plan B -->
+      <article class="plan-card">
+        <a href="./plan-b/"><img src="./assets/plan_b_thumb.jpg" alt="方案 B W1海景明廳版預覽圖" class="plan-thumb" /></a>
+        <div class="plan-body">
+          <div class="badge-row">
+            <span class="badge badge-b">方案 B（原 v3）</span>
+            <span style="font-size:12px;color:#64748B;">41 項定造・6:3:1 北歐原木</span>
+          </div>
+          <h2 class="plan-title">W1 海景明廳版（7 米海景光廊＋大枱衣櫃）</h2>
+          <p class="plan-sub">把最珍貴的汀九橋海景大窗留給全家共享客飯廳，全面升級雙螢幕大書枱與到頂衣櫃。</p>
+          <ul class="list-block">
+            <li><strong>7 米直望海景明廳：</strong>138.2 呎明廳直佔 W1 東段，配永久 1.4m 海景餐枱（免摺疊！）及 680mm 儲物長凳梳化。</li>
+            <li><strong>全屋大書枱真衣櫃：</strong>R2/R3 配 1,400×650mm 雙螢幕枱＋2.48m 長衣高櫃＋儲物踏級；R4 升級 66.1 呎全落地套房！</li>
+            <li><strong>全屋儲物量冠軍：</strong>全屋櫃體總容積達 14.94 m³（較方案 A 大增 31%）。</li>
+          </ul>
+          <div class="tradeoff-box">
+            <strong>主要取捨：</strong>房③轉為南中無窗靜音內房（須配雙向靜音新風＋分體冷氣）；電視與梳化有 ~24° 偏角需轉向架，門口欠坐低換鞋凳。
+          </div>
+          <a href="./plan-b/" class="cta-btn cta-b">進入方案 B 互動設計系統 →</a>
+        </div>
+      </article>
+
+      <!-- Plan C -->
+      <article class="plan-card">
+        <a href="./plan-c/"><img src="./assets/plan_c_thumb.jpg" alt="方案 C W2中窗無茶几版預覽圖" class="plan-thumb" /></a>
+        <div class="plan-body">
+          <div class="badge-row">
+            <span class="badge badge-c">方案 C（原 v4）</span>
+            <span style="font-size:12px;color:#64748B;">40 項定造・最新優化</span>
+          </div>
+          <h2 class="plan-title">W2 中窗無茶几版（北向海景 R2＋零偏角電視）</h2>
+          <p class="plan-sub">徹底取消茶几騰出 1.52m 開揚中庭！R2 重奪 W1 海景，客廳改用中段 W2 明窗並正對電視。</p>
+          <ul class="list-block">
+            <li><strong>無茶几＋零偏角正對 TV：</strong>電視牆與儲物長凳梳化僅 3.5° 偏角面對面正望，前方 1,525mm 完全無障礙空地！</li>
+            <li><strong>R2 重回北向 W1 海景：</strong>擴至 50.8 呎（750mm 海景走廊），照齊 1,400×650mm 大書枱＋2.48m 長衣大櫃（2.21 m³）。</li>
+            <li><strong>玄關補回坐低換鞋凳：</strong>L08 加深至 420mm 整合換鞋凳、5 背囊位及深格行李櫃，同時保留 W2 永久 5–6 人明窗飯廳與 R4 落地套房。</li>
+          </ul>
+          <div class="tradeoff-box">
+            <strong>主要取捨：</strong>同樣含 1 間 R3 新風靜音內房；客飯廳景觀轉為柔和 W2 北向花槽採光（海景留給房①及房②）。
+          </div>
+          <a href="./plan-c/" class="cta-btn cta-c">進入方案 C 互動設計系統 →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="table-card">
+      <h2>三大方案關鍵規格快速對照</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:15%;">比較項目</th>
+            <th style="width:28%;">方案 A｜四明房暗廳版（原 v6）</th>
+            <th style="width:28%;">方案 B｜W1 海景明廳版（原 v3）</th>
+            <th style="width:29%;">方案 C｜W2 中窗無茶几版（原 v4）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>客飯廳採光與景觀</strong></td>
+            <td>125.1 呎（無直接外窗，靠氣窗借光）</td>
+            <td><strong>138.2 呎 W1 直望藍巴勒海峽海景</strong></td>
+            <td><strong>136.8 呎 W2 中段北向柔和明窗採光</strong></td>
+          </tr>
+          <tr>
+            <td><strong>茶几與電視對位</strong></td>
+            <td>有摺枱兼茶几；TV 0° 正對（按摩椅佔牆）</td>
+            <td>有 420mm 茶几；TV 偏角 ~24° 需轉向架</td>
+            <td><strong>徹底取消茶几（1,525mm 空地）＋ TV 3.5° 正對</strong></td>
+          </tr>
+          <tr>
+            <td><strong>開飯餐枱設定</strong></td>
+            <td>450→780mm 每日開合摺疊餐枱</td>
+            <td><strong>W1 永久 1,400×750mm 5–6 人大枱</strong></td>
+            <td><strong>W2 永久 750×1,400mm 5–6 人大枱</strong></td>
+          </tr>
+          <tr>
+            <td><strong>房② (R2) 規格</strong></td>
+            <td>45.0 呎 (W1)・1,080 枱・無 2.48m 長衣高櫃</td>
+            <td>45.9 呎 (W2)・1,400×650 枱・2.50m³ 衣櫃</td>
+            <td><strong>50.8 呎 (W1 海景)・1,400×650 枱・2.21m³ 高櫃</strong></td>
+          </tr>
+          <tr>
+            <td><strong>房③ (R3) 與房④ (R4)</strong></td>
+            <td>R3 有窗爬鋼梯；R4 爬鋼梯（830mm 淨高）</td>
+            <td>R3 靜音內房（新風＋大枱大櫃）；R4 66.1 呎落地套房</td>
+            <td>R3 靜音內房（新風＋大枱大櫃）；R4 62.6 呎落地套房</td>
+          </tr>
+          <tr>
+            <td><strong>玄關換鞋與行李深度</strong></td>
+            <td><strong>19.5 呎南玄關＋雙人凳＋420mm 開放架</strong></td>
+            <td>1,060mm 走廊＋380mm 淺櫃（缺門口換鞋凳）</td>
+            <td><strong>1,060mm 走廊＋420mm 深 L08（補回坐低換鞋凳）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>互動連結</strong></td>
+            <td><a href="./plan-a/" style="color:#047857;font-weight:700;">打開方案 A →</a></td>
+            <td><a href="./plan-b/" style="color:#0284C7;font-weight:700;">打開方案 B →</a></td>
+            <td><a href="./plan-c/" style="color:#B45309;font-weight:700;">打開方案 C →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
